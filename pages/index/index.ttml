@@ -1,0 +1,89 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">🎵 同步音频播放器</text>
+    <text class="subtitle">多人实时同步播放</text>
+  </view>
+
+  <!-- 房间卡片 -->
+  <view class="gradient-card">
+    <view class="room-header">
+      <view class="room-info">
+        <text class="room-label">📍 当前房间</text>
+        <text class="room-id">{{roomId}}</text>
+      </view>
+      <view class="room-actions">
+        <button class="btn-secondary" bindtap="copyLink">📋 复制</button>
+        <button class="btn-secondary" bindtap="generateRoomId">🔄 换房</button>
+      </view>
+    </view>
+    <view class="room-stats">
+      <text>👥 {{userCount}} 人在线</text>
+    </view>
+  </view>
+
+  <!-- 播放器 -->
+  <view class="player-container" tt:if="{{currentAudio}}">
+    <text class="audio-name">{{currentAudio.name}}</text>
+    <slider 
+      class="progress-bar" 
+      value="{{progress}}" 
+      bindchange="onSeek"
+      block-size="18"
+      active-color="#ffffff"
+      background-color="rgba(255,255,255,0.3)"
+    />
+    <view class="time-display">
+      <text>{{currentTime}}</text>
+      <text>{{duration}}</text>
+    </view>
+    <view class="controls">
+      <button class="play-btn" bindtap="togglePlay">
+        {{isPlaying ? '⏸' : '▶'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 音频源选择 -->
+  <view class="card">
+    <text class="section-title">🔗 链接播放</text>
+    <input 
+      class="input" 
+      placeholder="输入音频 URL (mp3, wav...)" 
+      value="{{audioUrl}}"
+      bindinput="onUrlInput"
+    />
+    <button class="btn-primary" bindtap="loadAudioUrl" style="margin-top: 20rpx;">
+      加载音频
+    </button>
+  </view>
+
+  <!-- 文件上传 -->
+  <view class="card">
+    <text class="section-title">📤 上传音频</text>
+    <view class="upload-area" bindtap="chooseFile">
+      <text style="font-size: 48rpx;">📁</text>
+      <text style="margin-top: 16rpx;">点击选择音频文件</text>
+      <text class="status-text">支持：mp3, wav, ogg, m4a</text>
+    </view>
+  </view>
+
+  <!-- 加入房间按钮 -->
+  <view class="card" tt:if="{{!isJoined}}">
+    <button class="btn-primary" bindtap="joinRoom" style="width: 100%;">
+      加入房间
+    </button>
+  </view>
+
+  <!-- 使用说明 -->
+    <view class="card" style="background: #f8fafc;">
+    <text class="section-title">📖 使用说明</text>
+    <text class="status-text" style="text-align: left; display: block; line-height: 1.6;">
+      1. 点击"加入房间"进入同步房间
+      2. 输入音频 URL 或上传文件
+      3. 点击播放按钮开始播放
+      4. 所有房间内的用户会同步播放
+      5. 复制链接邀请好友加入
+    </text>
+  </view>
+</view>
